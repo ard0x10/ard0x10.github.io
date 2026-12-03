@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ard0x10</title>
+  <meta name="description" content="Everything here started as a problem I had.">
+  <link rel="preload" href="fonts/bricolage-grotesque.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="field" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a class="handle" href="./">ard0x10</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="https://github.com/ard0x10">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Everything here started as a problem I had.</h1>
+      <p class="lede">I fixed it the right way, then shared it in case someone else has the same problem. I didn't plan any of this. It just kept working.</p>
+      <p class="count"><strong>6 projects</strong> since August 2026, two of them run right in your browser.</p>
+    </section>
+
+    <section id="projects" class="projects">
+      <h2>Projects</h2>
+      <div class="grid">
+
+        <article class="card tilt">
+          <a class="media" href="https://mossread.vercel.app"><img src="assets/projects/mossread.webp" alt="The Mossread library with three books on the shelf" loading="lazy" class="tall"></a>
+          <div class="body">
+            <div class="head"><h3><a href="https://mossread.vercel.app">Mossread</a></h3><time datetime="2026-11">Nov 2026</time></div>
+            <p>A calm, ad-free reader for your own PDFs. It runs entirely in your browser: your files are never uploaded, and there is no account and no tracking.</p>
+            <p class="stack">TypeScript · React · PDF.js · Tesseract.js</p>
+            <p class="links"><a href="https://mossread.vercel.app">Live</a><a href="https://github.com/ard0x10/mossread">Code</a></p>
+          </div>
+        </article>
+
+        <article class="card tilt">
+          <a class="media" href="https://github.com/ard0x10/beatframe"><img src="assets/projects/beatframe.webp" alt="BeatFrame lighting the screen edges while music plays" loading="lazy"></a>
+          <div class="body">
+            <div class="head"><h3><a href="https://github.com/ard0x10/beatframe">BeatFrame</a></h3><time datetime="2026-09">Sep 2026</time></div>
+            <p>Lights the edges of your screen to the drums in whatever your PC is playing. It picks the kick, snare and hi-hat out of the sound and gives each one its own light.</p>
+            <p class="stack">Rust · wgpu · Windows</p>
+            <p class="links"><a href="https://github.com/ard0x10/beatframe">Code</a></p>
+          </div>
+        </article>
+
+        <article class="card tilt">
+          <a class="media" href="https://ard0x10.github.io/fourth-seat/"><img src="assets/projects/fourth-seat.webp" alt="Eight tables in a dark room, each one a question" loading="lazy"></a>
+          <div class="body">
+            <div class="head"><h3><a href="https://ard0x10.github.io/fourth-seat/">Fourth Seat</a></h3><time datetime="2026-09">Sep 2026</time></div>
+            <p>Eight big questions, three philosophers at each table, and one empty chair. The argument is already running when you sit down. Listen, or answer back.</p>
+            <p class="stack">JavaScript · OpenRouter</p>
+            <p class="links"><a href="https://ard0x10.github.io/fourth-seat/">Live</a><a href="https://github.com/ard0x10/fourth-seat">Code</a></p>
+          </div>
+        </article>
+
+        <article class="card tilt">
+          <a class="media" href="https://github.com/ard0x10/Bothy"><img src="assets/projects/bothy.webp" alt="A Bothy workspace with four columns of cards" loading="lazy"></a>
+          <div class="body">
+            <div class="head"><h3><a href="https://github.com/ard0x10/Bothy">Bothy</a></h3><time datetime="2026-09">Sep 2026</time></div>
+            <p>A kanban board and a canvas for planning work, kept as Markdown and JSON in a folder you own. An AI agent can work on it too, through a built-in MCP server.</p>
+            <p class="stack">TypeScript · Electron · React · MCP</p>
+            <p class="links"><a href="https://github.com/ard0x10/Bothy">Code</a></p>
+          </div>
+        </article>
+
+        <article class="card tilt">
+          <a class="media" href="https://github.com/ard0x10/kota"><img src="assets/projects/kota.webp" alt="kota showing three accounts" loading="lazy" class="tall"></a>
+          <div class="body">
+            <div class="head"><h3><a href="https://github.com/ard0x10/kota">kota</a></h3><time datetime="2026-08">Aug 2026</time></div>
+            <p>Every Claude account you have, in the corner of the screen: how much of the window each one has left and how long until the next reset.</p>
+            <p class="stack">Python · PyQt6 · Windows</p>
+            <p class="links"><a href="https://github.com/ard0x10/kota">Code</a></p>
+          </div>
+        </article>
+
+        <article class="card tilt">
+          <a class="media" href="https://github.com/ard0x10/easy-mixamo"><img src="assets/projects/easy-mixamo.webp" alt="The easy-mixamo window with a character preview" loading="lazy"></a>
+          <div class="body">
+            <div class="head"><h3><a href="https://github.com/ard0x10/easy-mixamo">easy-mixamo</a></h3><time datetime="2026-08">Aug 2026</time></div>
+            <p>Turns a folder of Mixamo downloads into one Godot-ready GLB, every animation on a single skeleton. Blender does the work in the background, so you never open it.</p>
+            <p class="stack">Python · Blender · Godot</p>
+            <p class="links"><a href="https://github.com/ard0x10/easy-mixamo">Code</a></p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>ard0x10</span>
+    <a href="https://github.com/ard0x10">github.com/ard0x10</a>
+  </footer>
+
+  <script src="field.js"></script>
+  <script src="cards.js"></script>
+</body>
+</html>

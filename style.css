@@ -1,0 +1,194 @@
+/* Latin subset, weights 700 to 800. License: fonts/OFL.txt */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage-grotesque.woff") format("woff");
+  font-weight: 700 800;
+  font-display: swap;
+}
+
+:root {
+  --bg: #0e1217;
+  --surface: #151a21;
+  --surface-hi: #1a2029;
+  --line: #252c36;
+  --ink: #e9e6e0;
+  --ink-soft: #949ba4;
+  --ink-faint: #6b727b;
+  --accent: #f0a35e;
+  --radius: 0.7rem;
+  --head: "Bricolage Grotesque", system-ui, sans-serif;
+  --text: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+#field {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.top, main, .foot {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 4.5rem;
+}
+
+.handle {
+  font: 700 1.05rem var(--head);
+  letter-spacing: -0.01em;
+}
+
+.top nav { display: flex; gap: 1.5rem; }
+.top nav a { color: var(--ink-soft); font-size: 0.95rem; transition: color 0.15s; }
+.top nav a:hover { color: var(--ink); }
+
+.hero { padding: 7rem 0 6rem; max-width: 52rem; }
+
+.hero h1 {
+  margin: 0;
+  font: 800 clamp(2.6rem, 6.4vw, 5rem)/0.98 var(--head);
+  letter-spacing: -0.035em;
+}
+
+.lede {
+  margin: 1.75rem 0 0;
+  max-width: 36rem;
+  color: var(--ink-soft);
+  font-size: 1.1rem;
+}
+
+.count { margin: 1.25rem 0 0; color: var(--ink-soft); }
+.count strong { color: var(--accent); font-weight: 600; }
+
+.projects { padding-bottom: 6rem; }
+
+.projects h2 {
+  margin: 0 0 1.75rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line);
+  font: 700 1.6rem var(--head);
+  letter-spacing: -0.02em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.media {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0b0e12;
+}
+
+.media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Portrait screenshots keep their top edge, where the app's header is. */
+.media img.tall { object-position: top; }
+
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.1rem 1.2rem 1.2rem;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.head h3 {
+  margin: 0;
+  font: 700 1.25rem var(--head);
+  letter-spacing: -0.015em;
+  transition: color 0.2s;
+}
+
+.head time { color: var(--ink-faint); font-size: 0.85rem; white-space: nowrap; }
+
+.body > p { margin: 0.55rem 0 0; color: var(--ink-soft); font-size: 0.95rem; }
+
+.body .stack { margin-top: auto; padding-top: 1rem; color: var(--ink-faint); font-size: 0.85rem; }
+
+.body .links { display: flex; gap: 1.1rem; margin-top: 0.6rem; }
+.links a { color: var(--accent); font-weight: 600; font-size: 0.92rem; }
+.links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.card:hover h3 { color: var(--accent); }
+
+/* The card turns toward the pointer; cards.js sets the angles. */
+.card.tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.5s ease;
+  will-change: transform;
+}
+.card.tilt.active { transition: transform 0.08s linear; }
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-faint);
+  font-size: 0.9rem;
+}
+.foot a:hover { color: var(--ink); }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; }
+  .hero { padding: 4rem 0 4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card.tilt { transition: none; }
+}
