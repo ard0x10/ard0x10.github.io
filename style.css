@@ -15,6 +15,7 @@
   --ink-soft: #949ba4;
   --ink-faint: #6b727b;
   --accent: #f0a35e;
+  --logo: #f5a524;     /* the pi_pi amber, used only in the About hero */
   --radius: 0.7rem;
   --head: "Bricolage Grotesque", system-ui, sans-serif;
   --text: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -65,7 +66,7 @@ a { color: inherit; text-decoration: none; }
 
 .top nav { display: flex; gap: 1.5rem; }
 .top nav a { color: var(--ink-soft); font-size: 0.95rem; transition: color 0.15s; }
-.top nav a:hover { color: var(--ink); }
+.top nav a:hover, .top nav a[aria-current="page"] { color: var(--ink); }
 
 .hero { padding: 7rem 0 6rem; max-width: 52rem; }
 
@@ -168,6 +169,66 @@ a { color: inherit; text-decoration: none; }
 }
 .card.tilt.active { transition: transform 0.08s linear; }
 
+/* About: the pi_pi face with the name beside it; pi-face.js moves the face. */
+.about-hero {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3.5vw, 2.75rem);
+  max-width: none;
+}
+
+.about-hero .pi-face {
+  flex: none;
+  width: clamp(4.5rem, 14vw, 10rem);
+  height: auto;
+}
+
+/* Projects: the same face on the right of the intro, linking to About. */
+.home-hero {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 4rem);
+  max-width: none;
+}
+.home-hero .hero-text { max-width: 52rem; }
+
+.face-link { flex: none; display: block; border-radius: 22%; }
+.face-link .pi-face {
+  display: block;
+  width: clamp(4.5rem, 14vw, 10rem);
+  height: auto;
+  transition: transform 0.2s ease;
+}
+.face-link:hover .pi-face { transform: scale(1.04); }
+.face-link:focus-visible { outline: 2px solid var(--logo); outline-offset: 4px; }
+
+.about-hero .lede { margin-top: 1.1rem; }
+
+/* pi-face.js sets --look-x / --look-y; the eyes travel further than the mouth. */
+.pi-face .eyes,
+.pi-face .mouth { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.3, 1); }
+.pi-face .eyes { transform: translate(calc(var(--look-x, 0) * 34px), calc(var(--look-y, 0) * 34px)); }
+.pi-face .mouth { transform: translate(calc(var(--look-x, 0) * 18px), calc(var(--look-y, 0) * 18px)); }
+
+/* type.js types the name; the caret is the cursor from the logo. */
+.about-hero .caret { color: var(--logo); animation: blink 1.06s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Get in touch: one line, the heading and then the links. */
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 2.5rem;
+  padding: 1.75rem 0 6rem;
+}
+
+.contact h2 { margin: 0; font: 700 1.6rem var(--head); letter-spacing: -0.02em; }
+
+.contact-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
+.contact-links a { color: var(--accent); font-weight: 600; font-size: 1.05rem; }
+.contact-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
 .foot {
   display: flex;
   justify-content: space-between;
@@ -186,9 +247,15 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 600px) {
   .grid { grid-template-columns: 1fr; }
   .hero { padding: 4rem 0 4rem; }
+  /* Narrow screens: the face moves above the intro so the text keeps the full width. */
+  .home-hero { flex-direction: column-reverse; align-items: flex-start; gap: 1.5rem; }
+  /* The longer name wraps here; keep room for two lines so nothing below jumps. */
+  .about-hero h1 { min-height: 1.96em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .card.tilt { transition: none; }
+  .about-hero .caret { animation: none; }
+  .face-link .pi-face { transition: none; }
 }

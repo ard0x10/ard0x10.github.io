@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · ard0x10</title>
+  <meta name="description" content="Creative at heart, engineer in the making.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ard0x10.github.io/about.html">
+  <meta property="og:title" content="About · Arda Laçinok">
+  <meta property="og:image" content="https://ard0x10.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/bricolage-grotesque.woff" as="font" type="font/woff" crossorigin>
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="field" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a class="handle" href="./">ard0x10</a>
+    <nav>
+      <a href="./#projects">Projects</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="https://github.com/ard0x10">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero about-hero">
+      <svg class="pi-face" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+  <rect class="tile" x="4" y="4" width="504" height="504" rx="108" fill="#0D141F" stroke="#F5A524" stroke-opacity="0.5" stroke-width="8"/>
+  <g class="face">
+    <g class="eyes">
+      <path class="eye eye-l" fill="#F5A524" fill-rule="evenodd" d="M82.5,210.5 81.0,213.0 79.8,217.2 79.8,231.2 81.2,234.0 84.0,232.0 87.5,230.2 92.2,228.5 98.0,227.2 102.8,227.0 103.0,227.2 102.8,252.0 102.5,252.2 102.0,262.5 100.5,274.5 97.0,291.5 93.5,304.0 90.0,314.0 92.5,314.0 92.8,314.2 98.0,314.2 98.2,314.0 100.8,314.0 101.0,314.2 103.5,314.0 105.8,314.2 115.0,314.0 115.5,314.2 116.2,314.0 116.5,314.2 116.8,314.0 118.8,314.2 120.2,311.8 122.0,306.8 124.5,297.2 126.2,288.2 127.5,278.8 128.0,270.0 128.2,269.8 128.2,265.5 128.5,265.2 128.5,259.8 128.8,259.5 128.8,237.5 129.0,237.2 128.8,230.0 129.2,227.0 154.8,227.0 155.0,227.2 155.0,291.5 156.0,298.0 157.5,302.8 159.0,305.8 161.8,309.5 165.2,312.5 169.5,314.8 174.0,316.0 178.2,316.5 185.2,316.2 191.0,315.0 195.8,312.8 198.8,310.2 200.0,308.2 200.0,285.8 196.5,287.8 192.2,289.0 188.2,289.0 185.8,288.0 184.0,286.5 182.5,283.8 181.8,279.5 181.8,227.2 182.0,227.0 204.5,227.0 204.5,220.5 204.2,220.2 204.2,214.8 204.5,214.5 204.2,203.8 204.5,203.5 98.2,203.5 93.5,204.2 90.0,205.2 86.0,207.2Z"/>
+      <path class="eye eye-r" fill="#F5A524" fill-rule="evenodd" d="M307.2,210.8 305.5,214.0 304.5,218.8 304.5,230.5 304.8,231.8 306.0,234.0 307.2,233.0 313.0,230.0 317.2,228.5 324.8,227.0 327.5,227.0 327.8,227.2 327.5,252.5 327.2,252.8 326.8,263.0 325.5,272.5 322.2,288.5 321.8,289.5 319.2,299.8 314.8,314.0 321.8,314.0 322.0,314.2 324.5,314.0 326.8,314.2 341.5,314.0 342.5,314.2 343.2,314.0 343.5,314.2 344.5,312.8 347.0,305.8 348.5,300.2 350.8,289.8 352.2,280.0 353.5,267.2 353.8,259.2 354.0,259.0 354.2,227.2 354.5,227.0 379.5,227.0 379.8,227.2 379.5,227.8 379.8,228.0 379.5,228.2 379.8,229.2 379.8,291.8 380.5,296.8 381.8,301.2 383.5,305.2 385.8,308.5 389.5,312.0 393.5,314.2 399.2,316.0 403.5,316.5 410.5,316.2 415.2,315.2 420.5,313.0 422.0,312.0 424.2,309.8 425.2,308.0 425.2,294.5 425.0,294.2 425.2,286.0 419.0,288.8 414.0,289.0 411.0,287.8 409.2,286.0 407.8,282.2 407.5,280.8 407.5,240.0 407.2,239.8 407.5,234.8 407.2,234.5 407.2,230.0 407.8,227.0 429.8,227.0 429.8,203.5 323.0,203.5 316.5,204.8 313.2,206.0 310.2,207.8Z"/>
+    </g>
+    <path class="mouth" fill="#FFFFFF" fill-rule="evenodd" d="M222.2,300.5 222.2,322.8 296.2,322.8 296.2,300.5Z"/>
+  </g>
+</svg>
+      <div class="about-text">
+        <h1 aria-label="I'm Arda Laçinok">I'm <span class="typed" aria-hidden="true" data-names="ard0x10|Arda Laçinok">Arda Laçinok</span><span class="caret" aria-hidden="true">_</span></h1>
+        <p class="lede">Creative at heart, engineer in the making.</p>
+      </div>
+    </section>
+
+    <section class="contact">
+      <h2>Get in touch</h2>
+      <nav class="contact-links" aria-label="Contact">
+        <a href="mailto:ard0x10dev@gmail.com">Mail</a>
+        <a href="https://www.linkedin.com/in/ardalacinok/">LinkedIn</a>
+        <a href="https://github.com/ard0x10">GitHub</a>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>ard0x10</span>
+    <a href="https://github.com/ard0x10">github.com/ard0x10</a>
+  </footer>
+
+  <script src="field.js"></script>
+  <script src="pi-face.js"></script>
+  <script src="type.js"></script>
+</body>
+</html>
